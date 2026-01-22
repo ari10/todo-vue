@@ -36,12 +36,14 @@ li {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
+  gap: 8px;
 }
 
 label {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 input[type="checkbox"] {
@@ -64,5 +66,12 @@ button {
 
 button:hover {
   background: #b91c1c;
+}
+span {
+  word-break: break-word;
+}
+
+button {
+  flex-shrink: 0;
 }
 </style>

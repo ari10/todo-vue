@@ -126,6 +126,11 @@ button:hover {
   padding-left: 18px;
   margin-bottom: 16px;
 }
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
 
 .summary {
   border-top: 1px solid #444;
@@ -133,4 +138,42 @@ button:hover {
   font-size: 14px;
   opacity: 0.9;
 }
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1e1e;
+  color: #f5f5f5;
+  padding: 16px; /* PENTING untuk HP */
+}
+
+.card {
+  width: 100%;
+  max-width: 420px; /* desktop */
+  background: #2a2a2a;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+@media (max-width: 480px) {
+  .input-group {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+.todo-list {
+  padding-left: 16px;
+  margin-bottom: 16px;
+}
+
 </style>
