@@ -1,5 +1,25 @@
-# Vue 3 + Vite
+# 📝 Todo List App (Vue.js)
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A simple and responsive Todo List application built with Vue 3 and Vite.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## 🚀 Live Demo
+👉 https://ari10.github.io/todo-vue/
+
+## ✨ Features
+- Add, delete, and mark todos as completed
+- Fetch initial todos from public API
+- Real-time statistics (total & completed)
+- Responsive design (mobile friendly)
+- Component-based architecture
+- Deployed using GitHub Pages.
+
+## 🛠 Tech Stack
+- Vue 3 (Composition API)
+- Vite
+- JavaScript (ES6)
+- CSS
+
+## 📦 Installation
+```bash
+npm install
+npm run dev
