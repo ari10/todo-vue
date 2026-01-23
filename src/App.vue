@@ -22,17 +22,22 @@
       <div class="summary">
         <p>Total todo: <strong>{{ totalTodo }}</strong></p>
         <p>Todo selesai: <strong>{{ totalDone }}</strong></p>
+      <p><button @click="fetchTodos" :disabled="loading">
+  {{ loading ? 'Loading...' : '🔄 Refresh' }}
+</button></p>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref,watch,computed } from 'vue'
+import { ref,watch,computed,onMounted } from 'vue'
 import TodoItem from './components/TodoItem.vue'
 
 const newTodo = ref('')
 const todos = ref([])
+const loading = ref(false)
+const error = ref(null)
 
 const totalTodo = computed(() => todos.value.length)
 const totalDone = computed(() =>
@@ -61,7 +66,27 @@ watch(
   },
   { deep: true }
 )
+async function fetchTodos() {
+  loading.value = true
+  error.value = null
 
+  try {
+    const res = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=5')
+    const data = await res.json()
+
+    todos.value = data.map(todo => ({
+      text: todo.title,
+      done: todo.completed
+    }))
+  } catch (err) {
+    error.value = 'Gagal mengambil data'
+  } finally {
+    loading.value = false
+  }
+}
+onMounted(() => {
+  fetchTodos()
+})
 </script>
 <style scoped>
 .app {
