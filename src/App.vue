@@ -13,6 +13,7 @@
         <input v-model="newTodo" placeholder="Tulis todo..." />
         <input type="datetime-local" v-model="newDeadline" />
         <button @click="addTodo">Tambah</button>
+        
       </div>
 
 
@@ -32,7 +33,11 @@
         <p>Todo selesai: <strong>{{ totalDone }}</strong></p>
       <p><button @click="fetchTodos" :disabled="loading">
   {{ loading ? 'Loading...' : '🔄 Refresh' }}
-</button></p>
+</button>
+<button @click="clearTodos" class="danger">
+  🗑️ Reset Semua
+</button>
+</p>
       </div>
     </div>
   </div>
@@ -53,6 +58,7 @@ const error = ref(null)
 const hasAlerted = ref(false)
 const showToast = ref(false)
 const toastMessage = ref('')
+const STORAGE_KEY = 'vue-todo-list'
 
 /* =====================
    TIME (REAKTIF)
@@ -83,6 +89,11 @@ const overdueTodos = computed(() =>
     new Date(todo.deadline).getTime() < now.value
   )
 )
+function clearTodos() {
+  if (!confirm('Yakin hapus semua todo?')) return
+  todos.value = []
+  localStorage.removeItem(STORAGE_KEY)
+}
 
 /* =====================
    METHODS
@@ -109,6 +120,16 @@ function toggleTodo(index) {
 function removeTodo(index) {
   todos.value.splice(index, 1)
 }
+function loadTodos() {
+  const saved = localStorage.getItem(STORAGE_KEY)
+  if (saved) {
+    try {
+      todos.value = JSON.parse(saved)
+    } catch (e) {
+      console.error('Gagal parse localStorage')
+    }
+  }
+}
 
 /* =====================
    WATCH (ALERT SEKALI)
@@ -128,7 +149,13 @@ watch(overdueTodos, (value) => {
     hasAlerted.value = false
   }
 })
-
+watch(
+  todos,
+  (value) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+  },
+  { deep: true }
+)
 /* =====================
    API
 ===================== */
@@ -160,8 +187,14 @@ async function fetchTodos() {
    LIFECYCLE
 ===================== */
 onMounted(() => {
-  fetchTodos()
+  loadTodos()
+
+  // kalau kosong, baru fetch API
+  if (todos.value.length === 0) {
+    fetchTodos()
+  }
 })
+
 </script>
 
 <style scoped>
